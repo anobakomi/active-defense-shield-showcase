@@ -30,6 +30,7 @@ Télécharger le diagramme au format SVG
 🧩 Extrait de Code : Middleware Client (ShieldClientGuard)
 
 Voici le connecteur léger installé sur les applications clientes (ex. E-commerce Laravel) pour communiquer avec l'API centrale d'ingestion :
+
 php
 // Exemple d'envoi asynchrone d'une alerte vers le SaaS central
 $response = Http::timeout(1.5)
@@ -40,9 +41,12 @@ $response = Http::timeout(1.5)
         'url' => substr($request->path(), 0, 255),
     ]);
 
+
 if ($response->successful() && $response->json('action') === 'block') {
     Cache::put("shield:banned:{$request->ip()}", true, now()->addMinutes($response->json('ban_minutes', 15)));
 }
+
+
 Utilisez le code avec précaution.
 
 🛠️ Stack Technologique
@@ -53,6 +57,7 @@ Utilisez le code avec précaution.
 • Frontend : React 19, TypeScript, Tailwind CSS, Laravel Echo
 • Sécurité & Renseignement : Cloudflare WAF API, AbuseIPDB API, GeoIP, Pare-feu OS (netsh / ufw)
 
+
 👤 Auteur
 
-Développé par Komi — Développeur Full-Stack Laravel & React.
+Développé par Komi ANOBA — Développeur Full-Stack Laravel & React.
